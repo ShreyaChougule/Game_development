@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Memory Game</title>
+<style>
+body{text-align:center;font-family:Arial;background:#f3e8ff}
+#board{display:grid;grid-template-columns:repeat(4,65px);gap:10px;justify-content:center}
+button{height:65px;font-size:25px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Memory Matching Game</h1>
+<h3 id="msg">Find matching pairs!</h3>
+<div id="board"></div>
+<button onclick="start()">Restart</button>
+<script>
+let symbols=["🍎","🍌","🍇","🍒","🍎","🍌","🍇","🍒"];
+let first=null,lock=false,matches=0;
+function start(){
+symbols.sort(()=>Math.random()-.5);
+first=null;lock=false;matches=0;
+board.innerHTML="";
+symbols.forEach((v,i)=>{
+let b=document.createElement("button");
+b.innerText="?";
+b.onclick=()=>{
+if(lock||b.innerText!=="?")return;
+b.innerText=v;
+if(!first){first=b;return}
+if(first.innerText===v){
+matches++;first=null;
+if(matches===4)msg.innerText="You Win!";
+}else{
+lock=true;let old=first;first=null;
+setTimeout(()=>{old.innerText="?";b.innerText="?";lock=false},700);
+}
+};
+board.appendChild(b);
+});
+msg.innerText="Find matching pairs!";
+}
+start();
+</script>
+</body>
+</html>
